@@ -32,12 +32,22 @@ done < ~/uczniowie.txt
 ```sh
 ansible uczniowie -i inventory.ini -m ping
 ```
-
+### Instaluje Chrome na komputerach z listy (wg. pliku YAML) z podaniem hasła sudo
 ```sh
+ansible-playbook -i inventory.ini install_chrome.yml -f 18 -K
 ```
-
+### Wyłącz wszystkie komputerów uczniów NATYCHMIAST
 ```sh
+ansible uczniowie -i inventory.ini -m ansible.builtin.command -a "shutdown -h now" --become
 ```
-
 ```sh
+~/ansible-szkola/wylacz_wszystkie.sh
+```
+### Usunięcie Firefox z komputerów uczniów
+```sh
+ansible-playbook -i inventory.ini firefox_remove.yml -f 18 -K
+```
+### 
+```sh
+
 ```
