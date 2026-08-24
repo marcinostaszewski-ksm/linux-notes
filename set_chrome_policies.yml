@@ -1,0 +1,33 @@
+---
+- name: Konfiguracja polityk Google Chrome
+  hosts: uczniowie
+  become: yes
+  tasks:
+    - name: Utworzenie katalogu na polityki Chrome
+      ansible.builtin.file:
+        path: /etc/opt/chrome/policies/managed
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Wgranie pliku polityk
+      ansible.builtin.copy:
+        dest: /etc/opt/chrome/policies/managed/polityki.json
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          {
+            "BrowserSignin": 2,
+            "RestrictSigninToPattern": ".*@warszawa\\.korczakowskaszkolamarzen\\.pl",
+            "BrowserGuestModeEnabled": false,
+            "BrowserAddPersonEnabled": false,
+            "IncognitoModeAvailability": 1,
+            "SyncDisabled": false,
+            "PasswordManagerEnabled": false,
+            "DefaultBrowserSettingEnabled": false,
+            "ExtensionInstallBlocklist": ["*"],
+            "ExtensionInstallAllowlist": [],
+            "DeveloperToolsAvailability": 2
+          }
