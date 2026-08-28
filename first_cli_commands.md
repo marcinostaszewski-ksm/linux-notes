@@ -34,9 +34,9 @@ ansible uczniowie -i inventory.ini -m ping
 ```
 ### Instaluje Chrome na komputerach z listy (wg. pliku YAML) z podaniem hasła sudo
 ```sh
-ansible-playbook -i inventory.ini install_chrome.yml -f 18 -K
+ansible-playbook -i inventory.ini install_chrome.yml -f 18
 ```
-### Wyłącz wszystkie komputerów uczniów NATYCHMIAST
+### Wyłącz wszystkie komputery uczniów NATYCHMIAST
 ```sh
 ansible uczniowie -i inventory.ini -m ansible.builtin.command -a "shutdown -h now" --become
 ```
@@ -45,9 +45,9 @@ ansible uczniowie -i inventory.ini -m ansible.builtin.command -a "shutdown -h no
 ```
 ### Usunięcie Firefox z komputerów uczniów
 ```sh
-ansible-playbook -i inventory.ini firefox_remove.yml -f 18 -K
+ansible-playbook -i inventory.ini firefox_remove.yml -f 18
 ```
-### 
+### Dodanie pliku domenta.txt
 ```sh
-
+ansible-playbook -i inventory.ini domena_txt.yml -f 18
 ```
