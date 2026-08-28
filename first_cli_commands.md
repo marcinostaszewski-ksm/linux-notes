@@ -36,6 +36,10 @@ ansible uczniowie -i inventory.ini -m ping
 ```sh
 ansible-playbook -i inventory.ini install_chrome.yml -f 18
 ```
+### Ustawia bezpieczne polityki w Chrome
+```sh
+ansible-playbook -i inventory.ini chrome_policy.yml -f 19
+```
 ### Wyłącz wszystkie komputery uczniów NATYCHMIAST
 ```sh
 ansible uczniowie -i inventory.ini -m ansible.builtin.command -a "shutdown -h now" --become
